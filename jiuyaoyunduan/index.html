@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玖幺云端_企业云服务器与云端部署_高可用云主机托管平台</title>
+<meta name="description" content="玖幺云端是专注企业级云服务器、云端部署与高可用云主机托管的云服务平台，提供弹性计算、对象存储、容灾备份与24小时运维支持。">
+<meta name="keywords" content="玖幺云端,云服务器,云主机,云端部署,企业云平台,高可用托管">
+<meta name="author" content="玖幺云端">
+<meta property="og:title" content="玖幺云端_企业云服务器与云端部署_高可用云主机托管平台">
+<meta property="og:description" content="玖幺云端提供弹性云服务器、对象存储、容灾备份与24小时运维支持，助力企业稳定上云。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-dark:#143493;
+  --brand-light:#e8eeff;
+  --accent:#12b3a6;
+  --ink:#14203a;
+  --ink-2:#44506b;
+  --line:#d8dfef;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:.9rem;
+  --shadow:0 8px 28px rgba(20,32,58,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:.4rem;}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto;}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.32rem;letter-spacing:.02em;color:var(--ink);
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:.65rem;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 14px rgba(31,79,216,.35);
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);font-weight:700;padding:.45rem .85rem;border-radius:.6rem;
+  cursor:pointer;font-size:.92rem;
+}
+.nav-menu{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0;}
+.nav-menu a{
+  display:block;padding:.5rem .78rem;border-radius:.55rem;
+  color:var(--ink-2);font-size:.95rem;font-weight:600;
+}
+.nav-menu a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.nav-menu a.active{background:var(--brand);color:#fff;}
+.nav-cta{
+  background:var(--brand);color:#fff !important;padding:.55rem 1.05rem;
+  border-radius:.6rem;font-weight:700;box-shadow:0 4px 14px rgba(31,79,216,.28);
+}
+.nav-cta:hover{background:var(--brand-dark);}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(18,179,166,.22),transparent 60%),
+    radial-gradient(760px 420px at 8% 110%,rgba(31,79,216,.18),transparent 62%),
+    #eef2fd;
+  padding:4rem 0 3.4rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;letter-spacing:.06em;
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);}
+h1{
+  font-size:clamp(1.85rem,3.6vw,2.85rem);
+  line-height:1.28;margin:0 0 1rem;letter-spacing:.01em;
+}
+h1 .hl{color:var(--brand);}
+.hero p.lead{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:.7rem;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,79,216,.3);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;}
+.hero-stats div{min-width:6.4rem;}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2;}
+.hero-stats span{font-size:.85rem;color:var(--ink-2);}
+.hero-art{
+  border-radius:1.2rem;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;}
+
+/* ===== Sections ===== */
+section{padding:3.4rem 0;}
+.section-head{max-width:46rem;margin-bottom:2rem;}
+h2{font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.35;margin:0 0 .7rem;}
+h3{font-size:1.12rem;margin:0 0 .5rem;line-height:1.5;}
+.section-head p{color:var(--ink-2);margin:0;}
+.kicker{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.14em;
+  color:var(--brand);text-transform:uppercase;margin-bottom:.5rem;
+}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* cards */
+.grid{display:grid;gap:1.3rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(20,32,58,.04);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcccf5;}
+.card .ico{
+  width:2.7rem;height:2.7rem;border-radius:.75rem;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.15rem;font-weight:800;margin-bottom:.9rem;
+}
+.card p{color:var(--ink-2);font-size:.95rem;margin:0;}
+.card ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.93rem;}
+
+/* media block */
+.media{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.media img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);}
+.media.rev .media-text{order:2;}
+.media.rev .media-img{order:1;}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.65rem;}
+.check-list li{
+  position:relative;padding-left:1.7rem;color:var(--ink-2);font-size:.96rem;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:.1rem;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:.72rem;display:grid;place-items:center;font-weight:800;line-height:1;
+}
+
+/* filter + search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem;}
+.search-box{
+  flex:1 1 15rem;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:.5rem .85rem;
+}
+.search-box input{
+  border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink);
+  font-family:inherit;
+}
+.search-box input::placeholder{color:#96a0b8;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.4rem .95rem;font-size:.88rem;font-weight:600;color:var(--ink-2);
+  cursor:pointer;transition:all .16s ease;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.result-note{font-size:.88rem;color:var(--ink-2);margin:.2rem 0 1rem;}
+.empty-note{
+  display:none;padding:1.4rem;text-align:center;color:var(--ink-2);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* solution cards */
+.sol-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.sol-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bcccf5;}
+.sol-card img{aspect-ratio:16/9;object-fit:cover;}
+.sol-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.badge{
+  align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.06em;
+  background:var(--brand-light);color:var(--brand-dark);padding:.18rem .6rem;border-radius:.4rem;
+}
+.badge.teal{background:#e2f7f4;color:#0a7a70;}
+.sol-body p{color:var(--ink-2);font-size:.93rem;margin:0;}
+.sol-meta{display:flex;gap:1rem;margin-top:auto;padding-top:.75rem;color:#7c87a1;font-size:.85rem;}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.15rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f8faff;}
+.faq-q .sign{
+  flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:50%;
+  background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:1rem;font-weight:800;transition:transform .2s ease,background .2s ease;
+}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.15rem;
+}
+.faq-item.open .faq-a{max-height:22rem;}
+.faq-a p{margin:0 0 1rem;color:var(--ink-2);font-size:.95rem;}
+
+/* interaction buttons */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;}
+.act-btn{
+  background:#fff;border:1px solid var(--line);border-radius:.65rem;
+  padding:.55rem 1rem;font-size:.9rem;font-weight:700;color:var(--ink-2);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;
+  transition:all .16s ease;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-1px);}
+.act-btn[aria-pressed="true"]{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);}
+.act-btn .cnt{font-variant-numeric:tabular-nums;}
+
+/* comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;margin-top:1.2rem;}
+.comment-box textarea{
+  width:100%;min-height:5.5rem;border:1px solid var(--line);border-radius:.7rem;
+  padding:.75rem;font-family:inherit;font-size:.95rem;resize:vertical;color:var(--ink);background:#fbfcff;
+}
+.comment-list{margin-top:1rem;display:grid;gap:.7rem;}
+.comment-item{background:#f7f9fe;border:1px solid var(--line);border-radius:.7rem;padding:.75rem .95rem;}
+.comment-item strong{font-size:.9rem;color:var(--brand-dark);}
+.comment-item p{margin:.25rem 0 0;font-size:.93rem;color:var(--ink-2);}
+.hidden{display:none !important;}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;}
+table{width:100%;border-collapse:collapse;min-width:38rem;font-size:.93rem;}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line);}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:800;white-space:nowrap;}
+tbody tr:hover{background:#f8faff;}
+span.pill{display:inline-block;background:#e2f7f4;color:#0a7a70;font-size:.78rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:.7rem;
+  font-size:.9rem;font-weight:600;box-shadow:0 10px 30px rgba(20,32,58,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,#1c9c91);
+  color:#fff;border-radius:1.2rem;padding:2.4rem 2rem;display:grid;
+  grid-template-columns:1.4fr auto;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff;margin:0 0 .5rem;}
+.cta-band p{margin:0;color:rgba(255,255,255,.86);}
+.cta-band .btn-ghost{background:#fff;color:var(--brand-dark);border-color:transparent;}
+
+/* footer */
+footer{background:#101a33;color:#c3cbe0;padding:3rem 0 1.6rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .85rem;}
+footer p{font-size:.9rem;color:#9aa6c2;margin:.4rem 0 0;}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+footer ul a{color:#c3cbe0;font-size:.9rem;}
+footer ul a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;
+  font-size:.84rem;color:#8b97b4;
+}
+
+/* back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:60;
+  width:2.9rem;height:2.9rem;border-radius:.8rem;border:1px solid var(--line);
+  background:#fff;color:var(--brand-dark);font-size:1.1rem;font-weight:800;
+  cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s ease,transform .25s ease;
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+#toTop:hover{background:var(--brand);color:#fff;}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,26,51,.55);z-index:80;
+  display:none;place-items:center;padding:1.2rem;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:1rem;max-width:34rem;width:100%;
+  padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+}
+.modal h3{margin:0 0 .8rem;font-size:1.15rem;}
+.modal p{color:var(--ink-2);font-size:.95rem;}
+.modal-close{
+  float:right;border:0;background:var(--brand-light);color:var(--brand-dark);
+  width:2rem;height:2rem;border-radius:.55rem;cursor:pointer;font-size:1rem;font-weight:800;
+}
+.field{display:grid;gap:.35rem;margin-bottom:.9rem;}
+.field label{font-size:.88rem;font-weight:700;color:var(--ink-2);}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line);border-radius:.6rem;padding:.6rem .75rem;
+  font-family:inherit;font-size:.93rem;color:var(--ink);background:#fbfcff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-art img{aspect-ratio:16/9;}
+}
+@media (max-width:768px){
+  body{font-size:15.5px;}
+  .nav-toggle{display:block;}
+  .nav-menu{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.7rem 1.2rem 1rem;box-shadow:0 12px 24px rgba(20,32,58,.1);
+    display:none;
+  }
+  .nav-menu.open{display:flex;}
+  .nav-menu a{padding:.65rem .6rem;}
+  .nav-cta{text-align:center;}
+  section{padding:2.6rem 0;}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+  .media{grid-template-columns:1fr;gap:1.4rem;}
+  .media.rev .media-text{order:1;}
+  .media.rev .media-img{order:2;}
+  .cta-band{grid-template-columns:1fr;padding:2rem 1.4rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem;}
+  .hero{padding:2.8rem 0 2.6rem;}
+  .hero-stats{gap:1.2rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="玖幺云端 首页">
+      <span class="logo-mark" aria-hidden="true">玖</span>
+      玖幺云端
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">菜单 ☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#services">核心服务</a></li>
+        <li><a href="#scenarios">行业方案</a></li>
+        <li><a href="#solutions">云主机选型</a></li>
+        <li><a href="#process">交付流程</a></li>
+        <li><a href="#news">云端资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#contact">免费咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">企业级云平台 · 全国多可用区</span>
+        <h1 id="heroTitle"><span class="hl">玖幺云端</span>——让企业云端部署更快、更稳、更省</h1>
+        <p class="lead">玖幺云端专注企业级云服务器与高可用云主机托管，提供弹性计算、对象存储、容灾备份、CDN 加速与全天候运维支持。从业务上线到规模化扩张，一套控制台即可完成云端资源编排，帮助团队把精力放回业务本身。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">获取上云方案</a>
+          <a class="btn btn-ghost" href="#services">查看核心服务</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>99.95%</strong><span>年可用性承诺</span></div>
+          <div><strong>18个</strong><span>可用区节点</span></div>
+          <div><strong>60秒</strong><span>云主机交付</span></div>
+          <div><strong>7×24</strong><span>工程师值守</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=70" alt="玖幺云端数据中心机房与云端网络节点的实景" loading="eager" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Core Services</span>
+        <h2 id="svcTitle">玖幺云端核心服务矩阵</h2>
+        <p>围绕“计算、存储、网络、安全、运维”五条主线，玖幺云端把企业上云最常用的能力做成开箱即用的产品模块，减少反复选型与拼装的时间成本。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">算</div>
+          <h3>弹性云服务器</h3>
+          <p>CPU 与内存在线升降配，按需计费与包年包月自由切换，支持多地域镜像与快照回滚，适合业务波动明显的电商、SaaS 与在线教育场景。</p>
+          <ul>
+            <li>通用型、计算型、内存型多种规格</li>
+            <li>分钟级扩容，不中断业务</li>
+            <li>支持自定义安全组与私有网络</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">存</div>
+          <h3>对象与块存储</h3>
+          <p>三副本冗余的对象存储与高 IOPS 云硬盘并行提供，图片、视频、备份文件可按生命周期自动分层降温，显著降低长期留存成本。</p>
+          <ul>
+            <li>海量小文件并发读写优化</li>
+            <li>跨可用区数据自动同步</li>
+            <li>快照策略定时执行</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">网</div>
+          <h3>云端网络与加速</h3>
+          <p>私有网络 VPC、弹性公网 IP、负载均衡与 CDN 边缘节点协同工作，为跨地域访问提供稳定链路，降低首屏加载与接口响应延迟。</p>
+          <ul>
+            <li>多线路 BGP 出口</li>
+            <li>七层负载均衡与健康检查</li>
+            <li>动静分离的缓存策略</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">安</div>
+          <h3>安全防护体系</h3>
+          <p>DDoS 基础防护、Web 应用防火墙、主机入侵检测与异地容灾备份组合部署，为业务连续性搭建多层防线，满足等保合规建设需求。</p>
+          <ul>
+            <li>漏洞扫描与基线加固建议</li>
+            <li>登录日志与操作审计留存</li>
+            <li>误删数据的快速恢复通道</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">维</div>
+          <h3>托管与代维服务</h3>
+          <p>玖幺云端提供从系统初始化、中间件部署到日常巡检的全流程代维，资深工程师值守处理告警，让没有专职运维团队的企业也能安心跑业务。</p>
+          <ul>
+            <li>系统环境标准化交付</li>
+            <li>定时巡检与性能报告</li>
+            <li>故障响应时长分级承诺</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">迁</div>
+          <h3>迁移与架构咨询</h3>
+          <p>针对物理机托管的存量业务，提供评估、切流、回退预案的一体化迁移服务，平滑完成从本地机房到玖幺云端平台的架构演进。</p>
+          <ul>
+            <li>迁移前依赖关系梳理</li>
+            <li>分批灰度切流方案</li>
+            <li>迁移后性能对比调优</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENARIOS -->
+  <section class="alt" id="scenarios" aria-labelledby="scTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Industry Scenarios</span>
+        <h2 id="scTitle">典型行业上云场景</h2>
+        <p>不同行业的负载特征差异很大，玖幺云端把常见的业务形态拆解成可复用的云端架构模板，让部署方案更贴近实际业务节奏。</p>
+      </div>
+
+      <div class="media" style="margin-bottom:2.6rem;">
+        <div class="media-text">
+          <h3>电商与零售：应对大促峰值</h3>
+          <p>促销期间的流量往往在几小时内成倍增长，架构弹性决定了订单能否顺利落库。玖幺云端通过负载均衡前置、Web 层横向扩容、数据库读写分离的组合，把峰值压力均匀分散，同时用对象存储承载商品图片与直播素材，避免带宽被打满导致页面卡顿。</p>
+          <ul class="check-list">
+            <li>大促前自动预热缓存与镜像节点</li>
+            <li>按秒计费的临时扩容实例，活动结束即释放</li>
+            <li>订单与库存数据跨可用区实时备份</li>
+            <li>接口慢查询告警直达值班工程师</li>
+          </ul>
+        </div>
+        <div class="media-img">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=70" alt="电商平台云端部署后支撑大促峰值流量的服务器监控画面" loading="lazy" width="900" height="600">
+        </div>
+      </div>
+
+      <div class="media rev">
+        <div class="media-text">
+          <h3>企业官网与内容站点：稳定与速度并重</h3>
+          <p>品牌官网和内容平台对访问稳定性极为敏感，一次加载超时就可能流失潜在客户。玖幺云端将静态资源分发至靠近用户的边缘节点，动态请求回源到就近计算节点，并结合自动 HTTPS 证书续期与防篡改校验，让站点长期保持可用与可信。</p>
+          <ul class="check-list">
+            <li>全国边缘节点就近响应，降低首屏时间</li>
+            <li>站长后台一键回滚历史版本</li>
+            <li>页面压缩与图片转码默认开启</li>
+            <li>异常访问自动限流，抵御恶意抓取</li>
+          </ul>
+        </div>
+        <div class="media-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="企业内容站点在玖幺云端平台上的访问速度与稳定性数据面板" loading="lazy" width="900" height="600">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS / FILTER -->
+  <section id="solutions" aria-labelledby="solTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Cloud Host Selection</span>
+        <h2 id="solTitle">云主机选型与方案检索</h2>
+        <p>输入关键词或点击标签，快速筛选适合你的云端配置方案。所有方案均支持按需自定义规格，价格随资源用量透明计算。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <label for="solSearch" class="hidden">搜索云主机方案</label>
+          <input id="solSearch" type="search" placeholder="搜索方案，如：数据库、高并发、备份" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="方案标签筛选">
+          <button class="chip active" data-tag="all" type="button">全部</button>
+          <button class="chip" data-tag="计算" type="button">计算</button>
+          <button class="chip" data-tag="存储" type="button">存储</button>
+          <button class="chip" data-tag="数据库" type="button">数据库</button>
+          <button class="chip" data-tag="安全" type="button">安全</button>
+          <button class="chip" data-tag="高可用" type="button">高可用</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite"></p>
+
+      <div class="grid grid-2" id="solGrid">
+        <article class="sol-card" data-tags="计算 高可用">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=70" alt="玖幺云端通用计算型云服务器实例集群示意" loading="lazy" width="800" height="450">
+          <div class="sol-body">
+            <span class="badge">计算</span>
+            <h3>通用计算型云主机 · 入门首选</h3>
+            <p>适合中小型站点、后台管理系统与开发测试环境。2 核 4G 起步，支持一键部署常见运行环境，交付后即可通过控制台完成域名绑定与安全组策略配置。</p>
+            <div class="sol-meta"><span>2–16 核</span><span>SSD 云盘</span><span>60秒交付</span></div>
+          </div>
+        </article>
+
+        <article class="sol-card" data-tags="计算 高可用">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" alt="高并发业务在玖幺云端采用的负载均衡与多实例架构" loading="lazy" width="800" height="450">
+          <div class="sol-body">
+            <span class="badge teal">高可用</span>
+            <h3>高并发集群方案 · 双活部署</h3>
+            <p>负载均衡 + 多台应用实例 + 共享存储的组合架构，单节点故障时流量自动切换，适用于活动页、开放接口与直播互动等瞬时压力大的业务。</p>
+            <div class="sol-meta"><span>双可用区</span><span>自动健康检查</span><span>秒级切换</span></div>
+          </div>
+        </article>
+
+        <article class="sol-card" data-tags="数据库">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=70" alt="玖幺云端托管数据库服务的读写分离与备份监控视图" loading="lazy" width="800" height="450">
+          <div class="sol-body">
+            <span class="badge">数据库</span>
+            <h3>托管数据库 · 自动备份</h3>
+            <p>提供 MySQL 与 PostgreSQL 托管实例，支持主从架构、定时全量备份与按时间点恢复，把繁琐的数据库运维交给平台，业务侧专注数据建模与查询优化。</p>
+            <div class="sol-meta"><span>主从复制</span><span>时间点恢复</span><span>参数模板</span></div>
+          </div>
+        </article>
+
+        <article class="sol-card" data-tags="存储 安全">
+          <img src="https://images.unsplash.com/photo-1600267175161-cfaa711b4a81?auto=format&fit=crop&w=800&q=70" alt="对象存储与容灾备份在玖幺云端平台上的数据分层示意" loading="lazy" width="800" height="450">
+          <div class="sol-body">
+            <span class="badge teal">存储</span>
+            <h3>对象存储 · 海量素材库</h3>
+            <p>图片、短视频、安装包与日志归档统一存放，自带防盗链与访问签名，配合生命周期规则将冷数据自动转入低频存储，长期成本可控。</p>
+            <div class="sol-meta"><span>三副本</span><span>防盗链</span><span>生命周期</span></div>
+          </div>
+        </article>
+
+        <article class="sol-card" data-tags="安全 高可用">
+          <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=800&q=70" alt="玖幺云端安全防护中心抵御攻击与入侵检测的界面" loading="lazy" width="800" height="450">
+          <div class="sol-body">
+            <span class="badge">安全</span>
+            <h3>安全加固包 · 合规建设</h3>
+            <p>包含主机基线加固、Web 应用防火墙、异地备份与操作审计，帮助金融配套、医疗信息化和教育机构满足等保检查中的技术与记录要求。</p>
+            <div class="sol-meta"><span>WAF</span><span>审计日志</span><span>异地备份</span></div>
+          </div>
+        </article>
+
+        <article class="sol-card" data-tags="存储 高可用">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=70" alt="容灾备份演练中玖幺云端跨区域数据恢复流程" loading="lazy" width="800" height="450">
+          <div class="sol-body">
+            <span class="badge teal">高可用</span>
+            <h3>异地容灾备份 · 业务不断档</h3>
+            <p>跨区域持续复制关键数据，支持季度性容灾演练，确保真正发生故障时能够按预案在短时间内恢复业务，而非停留在纸面承诺。</p>
+            <div class="sol-meta"><span>跨区域复制</span><span>演练支持</span><span>一键切换</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">未找到匹配的方案，请尝试更换关键词或点击“全部”查看完整列表。</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="alt" id="process" aria-labelledby="procTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Delivery Process</span>
+        <h2 id="procTitle">从咨询到上线，玖幺云端的四步交付</h2>
+        <p>流程清晰是稳定交付的前提。玖幺云端把上云过程拆成可验证的四个阶段，每个阶段都有明确的输出物与验收标准，避免沟通反复。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>需求评估</h3>
+          <p>梳理现有业务架构、访问量与数据合规要求，输出资源清单与上云可行性判断。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>方案设计</h3>
+          <p>确定云主机规格、网络拓扑、备份策略与安全基线，形成可执行的部署文档。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>部署迁移</h3>
+          <p>按灰度节奏完成环境搭建与数据迁移，配置监控告警并预留回退通道。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>持续运维</h3>
+          <p>进入值守阶段，定期巡检与容量复盘，随业务增长动态调整资源与架构。</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:2.4rem;">方案指标对比参考</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>方案类型</th><th>适用规模</th><th>备份策略</th><th>故障切换</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>通用计算型</td><td>中小站点</td><td>每日快照</td><td>手动重建</td><td><span class="pill">常驻可选</span></td></tr>
+            <tr><td>高并发集群</td><td>中大型平台</td><td>实时复制</td><td>秒级自动切换</td><td><span class="pill">常驻可选</span></td></tr>
+            <tr><td>托管数据库</td><td>数据敏感业务</td><td>时间点恢复</td><td>主从切换</td><td><span class="pill">常驻可选</span></td></tr>
+            <tr><td>异地容灾</td><td>关键系统</td><td>跨区域复制</td><td>预案演练</td><td><span class="pill">定制交付</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS / ARTICLE -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Cloud Insights</span>
+        <h2 id="newsTitle">云端资讯与实操点评</h2>
+        <p>记录玖幺云端在真实项目中的观察与取舍，包括架构调优、成本控制和故障复盘，供正在规划上云的团队参考。</p>
+      </div>
+
+      <article class="card" style="padding:1.6rem;">
+        <span class="badge teal">架构点评</span>
+        <h3 style="margin-top:.7rem;">为什么“先小规模试点”比一次性整体上云更稳妥</h3>
+        <p>在实际项目中，一次性把所有业务搬到云端往往伴随着不可控的风险：依赖关系未梳理清楚、监控未覆盖、回退方案缺失，任何一环出问题都会影响整体进度。玖幺云端建议从访问量最高的独立子系统切入，先验证网络链路与数据库性能，再把结论复制到其他模块。这样既能快速拿到真实数据，也能在团队内部建立信心。</p>
+        <p>试点阶段还要重点关注两个细节：一是把日志与监控接入统一平台，二是明确每次变更的回滚步骤。二者看起来是“额外成本”，实际上决定了后续扩容时的迭代速度。</p>
+
+        <div class="actions">
+          <button class="act-btn" id="likeBtn" type="button" aria-pressed="false">
+            <span aria-hidden="true">👍</span> 有用 <span class="cnt" id="likeCount">128</span>
+          </button>
+          <button class="act-btn" id="favBtn" type="button" aria-pressed="false">
+            <span aria-hidden="true">⭐</span> <span id="favText">收藏</span>
+          </button>
+          <button class="act-btn" id="copyBtn" type="button">
+            <span aria-hidden="true">🔗</span> 复制链接
+          </button>
+          <button class="act-btn" id="shareBtn" type="button">
+            <span aria-hidden="true">📤</span> 分享给同事
+          </button>
+          <button class="act-btn" id="commentToggle" type="button" aria-expanded="false" aria-controls="commentBox">
+            <span aria-hidden="true">💬</span> 展开评论
+          </button>
+        </div>
+      </article>
+
+      <div class="grid grid-3" style="margin-top:1.6rem;">
+        <article class="card">
+          <span class="badge">成本控制</span>
+          <h3 style="margin-top:.7rem;">云服务器费用居高不下的三个常见原因</h3>
+          <p>长期不释放的测试实例、未配置生命周期的日志归档、以及过宽的带宽峰值预留，是云上账单最常见的三个“隐形支出项”。定期做资源盘点，往往能发现可观的可优化空间。</p>
+        </article>
+        <article class="card">
+          <span class="badge">灾备复盘</span>
+          <h3 style="margin-top:.7rem;">一次跨区域复制延迟事件的完整记录</h3>
+          <p>某内容平台在夜间批量同步素材时触发带宽拥塞，导致复制延迟上升。通过为同步任务设置限速窗口并调整优先级队列，次日即恢复正常，演练预案中的切换命令也得到验证。</p>
+        </article>
+        <article class="card">
+          <span class="badge">安全实践</span>
+          <h3 style="margin-top:.7rem;">等保建设期，云端审计日志该怎么留</h3>
+          <p>审计日志要覆盖登录、权限变更、敏感数据导出与配置修改四类行为。玖幺云端建议日志独立存储、设置保留周期，并确保任何人无法单方面删除，这样在检查时才能形成完整证据链。</p>
+        </article>
+      </div>
+
+      <div class="comment-box" id="commentBox">
+        <h3>读者评论</h3>
+        <div class="comment-list" id="commentList">
+          <div class="comment-item">
+            <strong>林工 · 系统架构师</strong>
+            <p>试点思路很认同，我们之前一次性迁移吃过大亏，回滚方案没准备好，熬了两个通宵。</p>
+          </div>
+          <div class="comment-item">
+            <strong>周女士 · 运维负责人</strong>
+            <p>日志保留周期这块提醒得好，正好准备迎接年度合规检查，回头把策略调一下。</p>
+          </div>
+        </div>
+        <label for="commentInput" class="hidden">写下你的评论</label>
+        <textarea id="commentInput" placeholder="说说你的上云经验或疑问……"></textarea>
+        <div class="actions">
+          <button class="act-btn" id="postComment" type="button"><span aria-hidden="true">✅</span> 发布评论</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于玖幺云端的常见问题</h2>
+        <p>整理客户在选型与迁移过程中最常提出的问题，点击标题即可展开查看详细说明。</p>
+      </div>
+
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">玖幺云端的云服务器支持哪些操作系统？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常见 Linux 发行版与 Windows Server 均可在创建实例时选择，同时支持导入自定义镜像。对于有特定内核版本要求的业务，可通过镜像上传方式保留原有运行环境，减少迁移后的适配工作量。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">业务在高峰期扩容，需要提前多久申请？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>弹性云服务器在控制台即可完成在线扩容，通常在数十秒内生效，无需提前长时间申请。若涉及数据库规格变更或跨区域部署，建议至少提前一天与玖幺云端工程师确认方案，便于预留资源和安排值守。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">数据备份可以恢复到多久之前的状态？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>云硬盘快照按策略自动生成并保留设定周期，托管数据库支持按时间点恢复至备份保留期内的任意时刻。重要业务可叠加异地容灾复制，将可恢复范围进一步延长，并在演练中验证恢复时效。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">从本地机房迁移到玖幺云端，业务会中断吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通过分批灰度与 DNS 权重切换，可以把中断时间压缩到分钟级甚至更短。迁移前会完整梳理依赖关系并准备回退路径，迁移完成后对比关键接口的响应数据，确认性能没有倒退再逐步下线旧环境。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">是否提供发票与合同签署服务？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持按月或按年开票，可在控制台提交开票申请。企业客户可签署服务协议与数据处理相关条款，如涉及招投标项目，也可配合提供技术应答材料与资质说明文件。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">把上云方案交给玖幺云端，把精力留给业务增长</h2>
+          <p>留下你的业务形态与预期规模，工程师会在一个工作日内给出资源建议、费用估算与迁移节奏安排。</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" id="openModal" type="button">提交咨询需求</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>玖幺云端</h4>
+        <p>玖幺云端是面向企业的云服务器与云端部署服务平台，专注弹性计算、对象存储、容灾备份与托管运维，帮助企业以可预期的成本获得稳定的云端基础设施。</p>
+      </div>
+      <div>
+        <h4>产品服务</h4>
+        <ul>
+          <li><a href="#services">弹性云服务器</a></li>
+          <li><a href="#services">对象与块存储</a></li>
+          <li><a href="#solutions">托管数据库</a></li>
+          <li><a href="#services">安全防护体系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>解决方案</h4>
+        <ul>
+          <li><a href="#scenarios">电商峰值扩容</a></li>
+          <li><a href="#scenarios">内容站点加速</a></li>
+          <li><a href="#process">迁移交付流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li><a href="#contact">售前方案咨询</a></li>
+          <li><a href="#news">云端资讯</a></li>
+          <li>服务热线：400-817-0911</li>
+          <li>运维值守：7×24 小时</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 玖幺云端 · 企业云服务器与云端部署服务平台</span>
+      <span>关键词：玖幺云端 / 云服务器 / 云端部署 / 高可用云主机</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭窗口">×</button>
+    <h3 id="modalTitle">提交上云咨询</h3>
+    <p>填写以下信息，玖幺云端工程师会根据你的业务情况给出资源建议与费用估算。</p>
+    <form id="consultForm">
+      <div class="field">
+        <label for="cName">联系人</label>
+        <input id="cName" type="text" placeholder="请输入姓名或称呼" required>
+      </div>
+      <div class="field">
+        <label for="cPhone">联系方式</label>
+        <input id="cPhone" type="tel" placeholder="手机号或邮箱" required>
+      </div>
+      <div class="field">
+        <label for="cType">关注方向</label>
+        <select id="cType">
+          <option>云服务器选型</option>
+          <option>云端部署与迁移</option>
+          <option>对象存储与备份</option>
+          <option>托管运维服务</option>
+          <option>安全与合规建设</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cDesc">业务说明</label>
+        <textarea id="cDesc" rows="3" placeholder="例如：日均访问量、现有部署方式、期望上线时间"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交咨询</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"玖幺云端",
+  "alternateName":"Jiuyoo Cloud",
+  "description":"玖幺云端是企业级云服务器、云端部署与高可用云主机托管服务平台，提供弹性计算、对象存储、容灾备份与7×24运维支持。",
+  "url":"https://www.jiuyoo-cloud.example",
+  "logo":"https://www.jiuyoo-cloud.example/logo.png",
+  "areaServed":"CN",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "telephone":"400-817-0911",
+    "contactType":"sales",
+    "availableLanguage":["zh-CN"]
+  },
+  "serviceType":["云服务器","云端部署","高可用云主机托管","对象存储","容灾备份"]
+}
+</script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '菜单 ✕' : '菜单 ☰';
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(navMenu.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 140, current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navLinks.forEach(function(a){
+      var t = a.getAttribute('href');
+      a.classList.toggle('active', !!current && t === '#' + current.id && !a.classList.contains('nav-cta'));
+    });
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    updateActive();
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast'), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 方案筛选 ---------- */
+  var searchInput = document.getElementById('solSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var solCards = Array.prototype.slice.call(document.querySelectorAll('#solGrid .sol-card'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeTag = 'all';
+
+  function filterSolutions(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    solCards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = (card.textContent + ' ' + tags).toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) !== -1;
+      var kwOk = (kw === '') || text.indexOf(kw) !== -1;
+      var visible = tagOk && kwOk;
+      card.classList.toggle('hidden', !visible);
+      if(visible) shown++;
+    });
+    emptyNote.style.display = shown === 0 ? 'block' : 'none';
+    resultNote.textContent = '当前显示 ' + shown + ' / ' + solCards.length + ' 个方案' +
+      (activeTag === 'all' ? '' : '（标签：' + activeTag + '）') +
+      (kw ? '（关键词：' + searchInput.value.trim() + '）' : '');
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      filterSolutions();
+    });
+  });
+  searchInput.addEventListener('input', filterSolutions);
+  filterSolutions();
+
+  /* ---------- 点赞 ---------- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+    var n = parseInt(likeCount.textContent, 10);
+    if(pressed){
+      likeCount.textContent = n - 1;
+      likeBtn.setAttribute('aria-pressed','false');
+      showToast('已取消点赞');
+    } else {
+      likeCount.textContent = n + 1;
+      likeBtn.setAttribute('aria-pressed','true');
+      showToast('感谢你的认可，已点赞');
+    }
+  });
+
+  /* ---------- 收藏 ---------- */
+  var favBtn = document.getElementById('favBtn');
+  var favText = document.getElementById('favText');
+  favBtn.addEventListener('click', function(){
+    var pressed = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    favText.textContent = pressed ? '收藏' : '已收藏';
+    showToast(pressed ? '已取消收藏' : '已加入收藏夹');
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 分享提示 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:'玖幺云端：为什么先小规模试点更稳妥', url:window.location.href})
+        .catch(function(){ showToast('已取消分享'); });
+    } else {
+      showToast('长按地址栏可分享给同事');
+    }
+  });
+
+  /* ---------- 评论展开 ---------- */
+  var commentToggle = document.getElementById('commentToggle');
+  var commentBox = document.getElementById('commentBox');
+  commentToggle.addEventListener('click', function(){
+    var expanded = commentToggle.getAttribute('aria-expanded') === 'true';
+    commentBox.classList.toggle('hidden', expanded);
+    commentToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    commentToggle.innerHTML = expanded
+      ? '<span aria-hidden="true">💬</span> 展开评论'
+      : '<span aria-hidden="true">💬</span> 收起评论';
+    if(!expanded){
+      commentBox.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+
+  /* ---------- 发布评论 ---------- */
+  var postComment = document.getElementById('postComment');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  postComment.addEventListener('click', function(){
+    var val = commentInput.value.trim();
+    if(!val){ showToast('请先填写评论内容'); commentInput.focus(); return; }
+    var item = document.createElement('div');
+    item.className = 'comment-item';
+    var strong = document.createElement('strong');
+    strong.textContent = '访客 · 刚刚';
+    var p = document.createElement('p');
+    p.textContent = val.length > 140 ? val.slice(0,140) + '…' : val;
+    item.appendChild(strong); item.appendChild(p);
+    commentList.appendChild(item);
+    commentInput.value = '';
+    showToast('评论已发布');
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 咨询弹窗 ---------- */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var openModal = document.getElementById('openModal');
+  function openM(){
+    modalMask.classList.add('show');
+    var first = modalMask.querySelector('input');
+    if(first) setTimeout(function(){ first.focus(); }, 60);
+  }
+  function closeM(){ modalMask.classList.remove('show'); }
+  openModal.addEventListener('click', openM);
+  modalClose.addEventListener('click', closeM);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeM();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeM();
+  });
+  document.getElementById('consultForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeM();
+    showToast('咨询已提交，工程师将在一个工作日内联系你');
+    e.target.reset();
+  });
+
+})();
+</script>
+</body>
+</html>
